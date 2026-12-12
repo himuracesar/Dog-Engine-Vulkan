@@ -1,0 +1,108 @@
+﻿  HelloTriangleApp.cpp
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(142,39): warning C4251: 'DogInput::m_backend': 'std::unique_ptr<IDogInputBackend,std::default_delete<IDogInputBackend>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3347,7):
+      see declaration of 'std::unique_ptr<IDogInputBackend,std::default_delete<IDogInputBackend>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(147,16): warning C4251: 'DogInput::m_mousePos': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(148,16): warning C4251: 'DogInput::m_mouseDelta': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(149,16): warning C4251: 'DogInput::m_scroll': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(152,29): warning C4251: 'DogInput::m_typedText': 'std::basic_string<char32_t,std::char_traits<char32_t>,std::allocator<char32_t>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(541,7):
+      see declaration of 'std::basic_string<char32_t,std::char_traits<char32_t>,std::allocator<char32_t>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(153,34): warning C4251: 'DogInput::m_events': 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(154,34): warning C4251: 'DogInput::m_pending': 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(160,29): warning C4251: 'DogInput::m_actions': 'std::vector<DogInput::ActionData,std::allocator<DogInput::ActionData>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<DogInput::ActionData,std::allocator<DogInput::ActionData>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(161,94): warning C4251: 'DogInput::m_actionLookup': 'std::unordered_map<std::string,Dog::ActionId,Dog::detail::StringHash,std::equal_to<void>,std::allocator<std::pair<const std::string,Dog::ActionId>>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/HelloTriangleApp.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\unordered_map(61,7):
+      see declaration of 'std::unordered_map<std::string,Dog::ActionId,Dog::detail::StringHash,std::equal_to<void>,std::allocator<std::pair<const std::string,Dog::ActionId>>>'
+  
+  main.cpp
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(142,39): warning C4251: 'DogInput::m_backend': 'std::unique_ptr<IDogInputBackend,std::default_delete<IDogInputBackend>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3347,7):
+      see declaration of 'std::unique_ptr<IDogInputBackend,std::default_delete<IDogInputBackend>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(147,16): warning C4251: 'DogInput::m_mousePos': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(148,16): warning C4251: 'DogInput::m_mouseDelta': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(149,16): warning C4251: 'DogInput::m_scroll': 'glm::vec<2,float,glm::packed_highp>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Externals\glm\detail\type_vec2.hpp(17,9):
+      see declaration of 'glm::vec<2,float,glm::packed_highp>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(152,29): warning C4251: 'DogInput::m_typedText': 'std::basic_string<char32_t,std::char_traits<char32_t>,std::allocator<char32_t>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\xstring(541,7):
+      see declaration of 'std::basic_string<char32_t,std::char_traits<char32_t>,std::allocator<char32_t>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(153,34): warning C4251: 'DogInput::m_events': 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(154,34): warning C4251: 'DogInput::m_pending': 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<Dog::InputEvent,std::allocator<Dog::InputEvent>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(160,29): warning C4251: 'DogInput::m_actions': 'std::vector<DogInput::ActionData,std::allocator<DogInput::ActionData>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\vector(442,7):
+      see declaration of 'std::vector<DogInput::ActionData,std::allocator<DogInput::ActionData>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Input\DogInput.h(161,94): warning C4251: 'DogInput::m_actionLookup': 'std::unordered_map<std::string,Dog::ActionId,Dog::detail::StringHash,std::equal_to<void>,std::allocator<std::pair<const std::string,Dog::ActionId>>>' needs to have dll-interface to be used by clients of 'DogInput'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\unordered_map(61,7):
+      see declaration of 'std::unordered_map<std::string,Dog::ActionId,Dog::detail::StringHash,std::equal_to<void>,std::allocator<std::pair<const std::string,Dog::ActionId>>>'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Core\DogEngine.h(51,16): warning C4251: 'DogEngine::logger': 'Logger' needs to have dll-interface to be used by clients of 'DogEngine'
+  (compiling source file '../src/main.cpp')
+      C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Common\Logger.h(164,7):
+      see declaration of 'Logger'
+  
+C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\DogEngine\include\Core\DogEngine.h(53,24): warning C4251: 'DogEngine::window': 'std::unique_ptr<DogWindow,std::default_delete<DogWindow>>' needs to have dll-interface to be used by clients of 'DogEngine'
+  (compiling source file '../src/main.cpp')
+      C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\include\memory(3347,7):
+      see declaration of 'std::unique_ptr<DogWindow,std::default_delete<DogWindow>>'
+  
+  Generating code
+  777 of 792 functions (98.1%) were compiled, the rest were copied from previous compilation.
+    34 functions were new in current compilation
+    2 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  HelloTriangle.vcxproj -> C:\Users\cesar\OneDrive\Documentos\Cesar\Dog Game Engine\Dog-Engine-Vulkan\Apps\HelloTriangle\build\x64\Release\HelloTriangle.exe
