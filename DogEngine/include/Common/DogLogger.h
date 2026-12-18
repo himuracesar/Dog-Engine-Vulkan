@@ -156,26 +156,26 @@ struct FmtLoc {
 template <class... Args>
 using FmtLocFor = FmtLoc<std::type_identity_t<Args>...>;
 
-// ---------- Logger: normal instance, injectable ----------
+// ---------- DogLogger: normal instance, injectable ----------
 
 /**
  * @brief Main class for the logging system. Manages sinks and level and category filters.
  */
-class Logger {
+class DogLogger {
 public:
     /**
-     * @brief Constructs a Logger instance with a global minimum severity level.
+     * @brief Constructs a DogLogger instance with a global minimum severity level.
      * @param minLevel Minimum level required to emit a log (Trace by default).
      */
-    explicit Logger(LogLevel minLevel = LogLevel::Trace) : minLevel_(minLevel) {}
+    explicit DogLogger(LogLevel minLevel = LogLevel::Trace) : minLevel_(minLevel) {}
 
     /**
      * @brief Destructor. Flushes all sinks before destruction.
      */
-    ~Logger() { Flush(); }
+    ~DogLogger() { Flush(); }
 
-    Logger(const Logger&) = delete;
-    //Logger& operator=(const Logger&) = delete;
+    DogLogger(const DogLogger&) = delete;
+    //DogLogger& operator=(const DogLogger&) = delete;
 
     /**
      * @brief Registers a new output destination (sink) with the logger.
@@ -239,19 +239,19 @@ private:
     std::vector<std::unique_ptr<LogSink>> sinks_;
 };
 
-// ---------- Channel: Logger + fixed category (injected into subsystems) ----------
+// ---------- Channel: DogLogger + fixed category (injected into subsystems) ----------
 
 /**
- * @brief Encapsulates a Logger and a fixed category to simplify logging in specific subsystems.
+ * @brief Encapsulates a DogLogger and a fixed category to simplify logging in specific subsystems.
  */
 class LogChannel {
 public:
     /**
-     * @brief Creates a channel associated with a Logger instance and a default category.
-     * @param logger Reference to the Logger to use.
+     * @brief Creates a channel associated with a DogLogger instance and a default category.
+     * @param logger Reference to the DogLogger to use.
      * @param category Category name identifying all messages from the channel.
      */
-    LogChannel(Logger& logger, std::string category) : logger_(&logger), category_(std::move(category)) {}
+    LogChannel(DogLogger& logger, std::string category) : logger_(&logger), category_(std::move(category)) {}
 
     /**
      * @brief Logs a Trace-level message in the channel's category.
@@ -282,7 +282,7 @@ public:
     template <class... A> DOGvoid Error(FmtLocFor<A...> f, A&&... a) { logger_->Log(LogLevel::Error, category_, f, std::forward<A>(a)...); }
 
 private:
-    Logger* logger_;
+    DogLogger* logger_;
     std::string category_;
 };
 
@@ -292,13 +292,13 @@ namespace Log {
      * @brief Sets the global logger instance (the engine calls this at startup; nullptr at shutdown).
      * @param logger Pointer to the logger instance to register globally.
      */
-    DOGvoid SetGlobal(Logger* logger);
+    DOGvoid SetGlobal(DogLogger* logger);
 
     /**
      * @brief Provides access to the global logger instance (never returns null).
-     * @return Reference to the active global Logger instance or a default null instance.
+     * @return Reference to the active global DogLogger instance or a default null instance.
      */
-    DOG_API Logger& Get();
+    DOG_API DogLogger& Get();
 }
 
 // Macros for standalone code: capture file/line and do not format filtered messages.

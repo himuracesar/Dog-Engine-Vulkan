@@ -27,7 +27,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\include\Common\Logger.h" />
+    <ClInclude Include="..\include\Common\DogFrameMetrics.h" />
+    <ClInclude Include="..\include\Common\DogFrameTimer.h" />
+    <ClInclude Include="..\include\Common\DogLogger.h" />
     <ClInclude Include="..\include\Core\DogApp.h" />
     <ClInclude Include="..\include\Core\DogEngine.h" />
     <ClInclude Include="..\include\Core\DogEnginePCH.h" />
@@ -39,7 +41,10 @@
     <ClInclude Include="..\include\Input\IDogInputBackend.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="..\src\Common\Logger.cpp" />
+    <ClCompile Include="..\src\Common\DogFrameTimer.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\Common\DogLogger.cpp" />
     <ClCompile Include="..\src\Core\DogApp.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>

@@ -18,6 +18,16 @@ namespace Dog {
 			DOGbool isFullscreen = false;
 			WindowType windowType = WindowType::SDL3;
 			string icon = "Dog.png";
+			DOGbool vSync = true;
+		};
+
+		/*
+		* @brief Structure that describes the configuration of the engine.
+		*/
+		struct Engine {
+			Window window;
+			LogLevel logLevel = LogLevel::Info;
+			DOGfloat maxSimDt = 0.05f; // Maximum simulation delta time in seconds.
 		};
 	}
 }

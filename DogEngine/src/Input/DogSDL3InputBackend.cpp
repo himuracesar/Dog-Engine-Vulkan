@@ -8,6 +8,11 @@
 
 namespace Dog
 {
+    /**
+     * @brief Translates an SDL_Scancode into the engine's layout-independent Key enum.
+     * @param sc SDL physical scancode to convert.
+     * @return Corresponding Dog::Key value, or Key::Unknown if unmapped.
+     */
     Key ConvertScancode(SDL_Scancode sc) noexcept
     {
         if (sc >= SDL_SCANCODE_A && sc <= SDL_SCANCODE_Z)    return OffsetKey(Key::A, sc - SDL_SCANCODE_A);
@@ -74,7 +79,13 @@ namespace Dog
         }
     }
 
-    bool ConvertMouseButton(std::uint8_t button, MouseButton& out) noexcept
+    /**
+     * @brief Translates an SDL mouse button index into a Dog::MouseButton value.
+     * @param button SDL mouse button identifier.
+     * @param out Output parameter receiving the converted MouseButton on success.
+     * @return True if the button is mapped; false otherwise.
+     */
+    DOGbool ConvertMouseButton(DOGuint8 button, MouseButton& out) noexcept
     {
         switch (button)
         {
@@ -87,9 +98,14 @@ namespace Dog
         }
     }
 
-    int ConvertMods(SDL_Keymod mods) noexcept
+    /**
+     * @brief Converts SDL modifier flags into the engine's Dog::Mod bitmask.
+     * @param mods SDL_Keymod bitmask from SDL events or state queries.
+     * @return Integer bitmask combining Dog::Mod flags.
+     */
+    DOGint ConvertMods(SDL_Keymod mods) noexcept
     {
-        int result = 0;
+        DOGint result = 0;
         if (mods & SDL_KMOD_SHIFT) result |= Mod::Shift;
         if (mods & SDL_KMOD_CTRL)  result |= Mod::Control;
         if (mods & SDL_KMOD_ALT)   result |= Mod::Alt;
@@ -98,13 +114,18 @@ namespace Dog
     }
 
     // SDL entrega el texto en UTF-8; aqui se convierte a codepoints
-    void DecodeUtf8(const char* text, std::vector<InputEvent>& out)
+    /**
+     * @brief Decodes a null-terminated UTF-8 string into UTF-32 codepoints and appends CharEvents.
+     * @param text Null-terminated UTF-8 string provided by SDL text input events.
+     * @param out Output vector receiving decoded CharEvent items.
+     */
+    DOGvoid DecodeUtf8(const DOGchar* text, std::vector<InputEvent>& out)
     {
-        const auto* p = reinterpret_cast<const unsigned char*>(text);
+        const DOGuint8* p = reinterpret_cast<const DOGuint8*>(text);
         while (*p)
         {
             char32_t cp = 0;
-            int      extra = 0;
+            DOGint   extra = 0;
             if (*p < 0x80) { cp = *p;        extra = 0; }
             else if ((*p & 0xE0) == 0xC0) { cp = *p & 0x1F; extra = 1; }
             else if ((*p & 0xF0) == 0xE0) { cp = *p & 0x0F; extra = 2; }
@@ -112,7 +133,7 @@ namespace Dog
             else { ++p; continue; }   // byte invalido
             ++p;
 
-            for (int i = 0; i < extra && (*p & 0xC0) == 0x80; ++i, ++p)
+            for (DOGint i = 0; i < extra && (*p & 0xC0) == 0x80; ++i, ++p)
                 cp = (cp << 6) | (*p & 0x3F);
 
             out.emplace_back(CharEvent{ cp });
@@ -130,15 +151,35 @@ namespace Dog
         SDL_GAMEPAD_BUTTON_DPAD_DOWN, SDL_GAMEPAD_BUTTON_DPAD_LEFT
     };
 
-    float NormalizeAxis(Sint16 value) noexcept
+    /**
+     * @brief Normalizes a signed 16-bit SDL axis value to the floating-point range [-1.0f, 1.0f].
+     * @param value Raw signed 16-bit axis sample from SDL.
+     * @return Normalized float in [-1.0f, 1.0f].
+     */
+    DOGfloat NormalizeAxis(DOGshort value) noexcept
     {
-        return std::max(static_cast<float>(value) / 32767.0f, -1.0f);
+        return std::max(static_cast<DOGfloat>(value) / 32767.0f, -1.0f);
+    }
+
+    // Intensidad 0..1 -> rango de 16 bits que usa SDL para la vibracion
+    /**
+     * @brief Converts a normalized rumble intensity in [0, 1] to an unsigned 16-bit SDL rumble value.
+     * @param intensity Normalized rumble intensity in [0, 1].
+     * @return 16-bit unsigned integer scaled to [0, 65535].
+     */
+    DOGushort ToRumbleValue(DOGfloat intensity) noexcept
+    {
+        return static_cast<DOGushort>(std::clamp(intensity, 0.0f, 1.0f) * 65535.0f + 0.5f);
     }
 }
 
 // ------------------------------------------------------------------
 using namespace Dog;
 
+/**
+ * @brief Constructs the SDL3 input backend, enables text input for the window, and opens connected gamepads.
+ * @param window Non-null SDL_Window pointer associated with this backend.
+ */
 DogSDL3InputBackend::DogSDL3InputBackend(SDL_Window* window)
     : m_window(window)
     , m_windowId(SDL_GetWindowID(window))
@@ -148,18 +189,24 @@ DogSDL3InputBackend::DogSDL3InputBackend(SDL_Window* window)
     RescanGamepads();   // mandos ya conectados antes de crear el backend
 }
 
-void DogSDL3InputBackend::RescanGamepads()
+/**
+ * @brief Scans all SDL-recognized gamepads and opens any that are not yet assigned to a slot.
+ */
+DOGvoid DogSDL3InputBackend::RescanGamepads()
 {
     // SDL_GetGamepads solo lista los joysticks que SDL reconoce como gamepad
     // (con la base integrada o con mapeos cargados). OpenGamepad ignora los ya abiertos.
-    int count = 0;
+    DOGint count = 0;
     if (SDL_JoystickID* ids = SDL_GetGamepads(&count))
     {
-        for (int i = 0; i < count; ++i) OpenGamepad(ids[i]);
+        for (DOGint i = 0; i < count; ++i) OpenGamepad(ids[i]);
         SDL_free(ids);
     }
 }
 
+/**
+ * @brief Destructor. Closes all open SDL gamepad handles and stops text input on the window.
+ */
 DogSDL3InputBackend::~DogSDL3InputBackend()
 {
     for (SDL_Gamepad*& pad : m_pads)
@@ -170,15 +217,23 @@ DogSDL3InputBackend::~DogSDL3InputBackend()
     SDL_StopTextInput(m_window);
 }
 
-void DogSDL3InputBackend::SetEventPassthrough(std::function<void(const SDL_Event&)> callback)
+/**
+ * @brief Registers a passthrough callback invoked for each polled SDL_Event prior to translation.
+ * @param callback Function invoked with every polled SDL_Event.
+ */
+DOGvoid DogSDL3InputBackend::SetEventPassthrough(std::function<DOGvoid(const SDL_Event&)> callback)
 {
     m_passthrough = std::move(callback);
 }
 
-void DogSDL3InputBackend::OpenGamepad(std::uint32_t joystickId)
+/**
+ * @brief Opens the SDL gamepad matching joystickId and stores it in the first available slot.
+ * @param joystickId SDL joystick instance identifier.
+ */
+DOGvoid DogSDL3InputBackend::OpenGamepad(DOGuint joystickId)
 {
-    int freeSlot = -1;
-    for (int i = 0; i < kMaxGamepads; ++i)
+    DOGint freeSlot = -1;
+    for (DOGint i = 0; i < kMaxGamepads; ++i)
     {
         if (m_pads[i])
         {
@@ -195,7 +250,11 @@ void DogSDL3InputBackend::OpenGamepad(std::uint32_t joystickId)
         m_pads[freeSlot] = pad;
 }
 
-void DogSDL3InputBackend::CloseGamepad(std::uint32_t joystickId)
+/**
+ * @brief Closes any open SDL gamepad matching joystickId and frees its slot.
+ * @param joystickId SDL joystick instance identifier.
+ */
+DOGvoid DogSDL3InputBackend::CloseGamepad(DOGuint joystickId)
 {
     for (SDL_Gamepad*& pad : m_pads)
     {
@@ -207,7 +266,11 @@ void DogSDL3InputBackend::CloseGamepad(std::uint32_t joystickId)
     }
 }
 
-void DogSDL3InputBackend::PumpEvents(std::vector<InputEvent>& out)
+/**
+ * @brief Polls SDL events, invokes the passthrough callback, and appends normalized InputEvent items to out.
+ * @param out Output vector receiving normalized input events.
+ */
+DOGvoid DogSDL3InputBackend::PumpEvents(std::vector<InputEvent>& out)
 {
     SDL_Event e;
     while (SDL_PollEvent(&e))
@@ -269,12 +332,18 @@ void DogSDL3InputBackend::PumpEvents(std::vector<InputEvent>& out)
     }
 }
 
-bool DogSDL3InputBackend::ReadGamepad(int slot, GamepadRawState& out)
+/**
+ * @brief Reads and normalizes button and axis state from the SDL gamepad in the given slot.
+ * @param slot Gamepad slot index in [0, kMaxGamepads - 1].
+ * @param out Output structure receiving normalized button and axis values.
+ * @return True if an open gamepad occupies the slot; false otherwise.
+ */
+DOGbool DogSDL3InputBackend::ReadGamepad(DOGint slot, GamepadRawState& out)
 {
     if (slot < 0 || slot >= kMaxGamepads || !m_pads[slot]) return false;
     SDL_Gamepad* pad = m_pads[slot];
 
-    for (std::size_t b = 0; b < kGamepadButtonCount; ++b)
+    for (DOGsize b = 0; b < kGamepadButtonCount; ++b)
         out.buttons[b] = SDL_GetGamepadButton(pad, kButtonMap[b]);
 
     // SDL: Y positiva hacia abajo (se invierte para que arriba = +1); gatillos 0..32767
@@ -289,14 +358,23 @@ bool DogSDL3InputBackend::ReadGamepad(int slot, GamepadRawState& out)
     return true;
 }
 
-std::string DogSDL3InputBackend::GamepadName(int slot) const
+/**
+ * @brief Returns the human-readable name of the SDL gamepad in the given slot.
+ * @param slot Gamepad slot index in [0, kMaxGamepads - 1].
+ * @return Gamepad name string, or an empty string if the slot is empty or unnamed.
+ */
+std::string DogSDL3InputBackend::GamepadName(DOGint slot) const
 {
     if (slot < 0 || slot >= kMaxGamepads || !m_pads[slot]) return {};
-    const char* name = SDL_GetGamepadName(m_pads[slot]);
+    const DOGchar* name = SDL_GetGamepadName(m_pads[slot]);
     return name ? name : std::string{};
 }
 
-void DogSDL3InputBackend::SetCursorMode(CursorMode mode)
+/**
+ * @brief Applies the requested cursor visibility and relative mouse mode to the SDL window.
+ * @param mode Target cursor mode (Normal, Hidden, or Locked).
+ */
+DOGvoid DogSDL3InputBackend::SetCursorMode(CursorMode mode)
 {
     switch (mode)
     {
@@ -314,22 +392,32 @@ void DogSDL3InputBackend::SetCursorMode(CursorMode mode)
     }
 }
 
-void DogSDL3InputBackend::QueryMousePosition(double& x, double& y) const
+/**
+ * @brief Queries the current mouse cursor coordinates from SDL.
+ * @param x Output parameter receiving the X coordinate in pixels.
+ * @param y Output parameter receiving the Y coordinate in pixels.
+ */
+DOGvoid DogSDL3InputBackend::QueryMousePosition(DOGdouble& x, DOGdouble& y) const
 {
-    float fx = 0.0f, fy = 0.0f;
+    DOGfloat fx = 0.0f, fy = 0.0f;
     SDL_GetMouseState(&fx, &fy);
     x = fx;
     y = fy;
 }
 
-bool DogSDL3InputBackend::LoadGamepadMappings(const std::filesystem::path& file)
+/**
+ * @brief Loads gamepad mappings from a UTF-8 file path using SDL_AddGamepadMappingsFromFile and rescans pads.
+ * @param file Path to the gamecontrollerdb.txt formatted file.
+ * @return True if the file existed and SDL loaded the mappings; false otherwise.
+ */
+DOGbool DogSDL3InputBackend::LoadGamepadMappings(const std::filesystem::path& file)
 {
     std::error_code ec;
     if (!std::filesystem::exists(file, ec)) return false;   // no existe: no es un error
 
     // SDL espera la ruta en UTF-8 (file.string() en Windows seria la pagina de codigos local)
-    const auto u8 = file.u8string();
-    const std::string path(reinterpret_cast<const char*>(u8.c_str()), u8.size());
+    const std::u8string u8 = file.u8string();
+    const std::string path(reinterpret_cast<const DOGchar*>(u8.c_str()), u8.size());
 
     if (SDL_AddGamepadMappingsFromFile(path.c_str()) < 0)
         return false;
@@ -339,6 +427,57 @@ bool DogSDL3InputBackend::LoadGamepadMappings(const std::filesystem::path& file)
     return true;
 }
 
+// ------------------------------------------------------------------
+// Vibracion
+// ------------------------------------------------------------------
+/**
+ * @brief Checks whether the SDL gamepad in the specified slot reports rumble capability.
+ * @param slot Gamepad slot index in [0, kMaxGamepads - 1].
+ * @return True if rumble is supported by the gamepad; false otherwise.
+ */
+DOGbool DogSDL3InputBackend::SupportsRumble(DOGint slot) const
+{
+    if (slot < 0 || slot >= kMaxGamepads || !m_pads[slot]) return false;
+
+    // Si tu version de SDL3 no define esta propiedad, usa SDL_GetGamepadProperties /
+    // SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN sobre el joystick del mando.
+    const SDL_PropertiesID props = SDL_GetGamepadProperties(m_pads[slot]);
+    return props != 0 && SDL_GetBooleanProperty(props, SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN, false);
+}
+
+/**
+ * @brief Sends a motor rumble command to the SDL gamepad in the specified slot.
+ * @param slot Gamepad slot index in [0, kMaxGamepads - 1].
+ * @param low Low-frequency motor intensity in [0, 1].
+ * @param high High-frequency motor intensity in [0, 1].
+ * @param durationMs Vibration duration in milliseconds.
+ * @return True if SDL accepted the rumble command; false otherwise.
+ */
+DOGbool DogSDL3InputBackend::Rumble(DOGint slot, DOGfloat low, DOGfloat high, DOGuint durationMs)
+{
+    if (slot < 0 || slot >= kMaxGamepads || !m_pads[slot]) return false;
+    return SDL_RumbleGamepad(m_pads[slot], ToRumbleValue(low), ToRumbleValue(high), durationMs);
+}
+
+/**
+ * @brief Sends a trigger-motor rumble command to the SDL gamepad in the specified slot.
+ * @param slot Gamepad slot index in [0, kMaxGamepads - 1].
+ * @param left Left trigger intensity in [0, 1].
+ * @param right Right trigger intensity in [0, 1].
+ * @param durationMs Vibration duration in milliseconds.
+ * @return True if SDL accepted the trigger rumble command; false otherwise.
+ */
+DOGbool DogSDL3InputBackend::RumbleTriggers(DOGint slot, DOGfloat left, DOGfloat right, DOGuint durationMs)
+{
+    if (slot < 0 || slot >= kMaxGamepads || !m_pads[slot]) return false;
+    return SDL_RumbleGamepadTriggers(m_pads[slot], ToRumbleValue(left), ToRumbleValue(right), durationMs);
+}
+
+/**
+ * @brief Creates a new DogSDL3InputBackend wrapped in an IDogInputBackend unique pointer.
+ * @param window SDL_Window pointer associated with the backend.
+ * @return Unique pointer to the created IDogInputBackend instance.
+ */
 std::unique_ptr<IDogInputBackend> CreateDogSDL3InputBackend(SDL_Window* window)
 {
     return std::make_unique<DogSDL3InputBackend>(window);

@@ -2,7 +2,7 @@
 #ifndef DOG_WINDOW_H
 #define DOG_WINDOW_H
 
-#include "Common/Logger.h"
+#include "Common/DogLogger.h"
 #include "Descriptor/EngineDescriptor.h"
 #include "Input/DogInput.h"
 #include "Input/DogSDL3InputBackend.h"

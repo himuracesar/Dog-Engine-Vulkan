@@ -34,6 +34,14 @@
 # Cache local files
 .vs/
 
+# Log files
+*.log
+
 # Directories
 DogEngine/build
+DogEngine/vs_2022/x64
+DogEngine/vs_2022/x86
 Apps/HelloTriangle/build
+Apps/HelloTriangle/vs_2022/x64
+Apps/HelloTriangle/vs_2022/x86
+Externals/

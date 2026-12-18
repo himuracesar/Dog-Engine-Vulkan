@@ -42,9 +42,6 @@
     <ClInclude Include="..\include\Core\DogEngine.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
-    <ClInclude Include="..\include\Common\Logger.h">
-      <Filter>Header Files\Common</Filter>
-    </ClInclude>
     <ClInclude Include="..\include\Core\DogWindow.h">
       <Filter>Header Files\Core</Filter>
     </ClInclude>
@@ -66,6 +63,15 @@
     <ClInclude Include="..\include\Descriptor\EngineDescriptor.h">
       <Filter>Header Files\Descriptor</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\Common\DogLogger.h">
+      <Filter>Header Files\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Common\DogFrameMetrics.h">
+      <Filter>Header Files\Common</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Common\DogFrameTimer.h">
+      <Filter>Header Files\Common</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\Core\DogEnginePCH.cpp">
@@ -73,9 +79,6 @@
     </ClCompile>
     <ClCompile Include="..\src\Core\DogEngine.cpp">
       <Filter>Source Files\Core</Filter>
-    </ClCompile>
-    <ClCompile Include="..\src\Common\Logger.cpp">
-      <Filter>Source Files\Common</Filter>
     </ClCompile>
     <ClCompile Include="..\src\Core\DogWindow.cpp">
       <Filter>Source Files\Core</Filter>
@@ -88,6 +91,12 @@
     </ClCompile>
     <ClCompile Include="..\src\Core\DogApp.cpp">
       <Filter>Source Files\Core</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Common\DogLogger.cpp">
+      <Filter>Source Files\Common</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Common\DogFrameTimer.cpp">
+      <Filter>Source Files\Common</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

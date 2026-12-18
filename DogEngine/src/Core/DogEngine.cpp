@@ -2,7 +2,7 @@
 
 #include "Core/DogEngine.h"
 
-Logger DogEngine::logger{};
+DogLogger DogEngine::logger{};
 
 DogEngine::DogEngine() {
 
@@ -16,8 +16,8 @@ DOGvoid DogEngine::Release() {
 	Log::SetGlobal(nullptr);
 }
 
-DOGvoid DogEngine::Init() {
-    logger.SetLevel(LogLevel::Info);
+DOGvoid DogEngine::Init(Dog::Descriptor::Engine& engineDescriptor) {
+    logger.SetLevel(engineDescriptor.logLevel);
 	logger.AddSink(std::make_unique<ConsoleSink>());
 	logger.AddSink(std::make_unique<FileSink>("DogEngine.log"));
 
@@ -28,7 +28,10 @@ DOGvoid DogEngine::Init() {
 	Log::SetGlobal(&logger);
 
 	window = make_unique<DogWindow>();
-	window->Init(Dog::Descriptor::Window{});
+	window->Init(engineDescriptor.window);
+
+	timer = make_unique<DogFrameTimer>();
+	timer->Init();
 }
 
 /**
@@ -41,7 +44,9 @@ DOGvoid DogEngine::Run(DogApp& app) {
 	pApp->Init();
 
 	while (window->IsRunning()) {
-		Update();
+		Dog::FrameStep step = timer->Tick();
+
+		Update(step.rawDt);
 		Render();
 	}
 
@@ -51,8 +56,8 @@ DOGvoid DogEngine::Run(DogApp& app) {
 /**
 * Update the application logic and send the keyboard, mouse and joystick events to the application.
 */
-DOGvoid DogEngine::Update() {
-	pApp->Update(1.0f);
+DOGvoid DogEngine::Update(DOGfloat deltaTime) {
+	pApp->Update(deltaTime);
 }
 
 /**

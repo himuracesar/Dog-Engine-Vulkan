@@ -2,7 +2,7 @@
 #ifndef HELLO_TRIANGLE_APP_H
 #define HELLO_TRIANGLE_APP_H
 
-#include "Common/Logger.h"
+#include "Common/DogLogger.h"
 
 #include <Core/DogEnginePCH.h>
 #include "Core/DogApp.h"
@@ -13,7 +13,7 @@ public:
     ~HelloTriangleApp() override = default;
 
     DOGvoid Init() override;
-    DOGvoid Update(DOGfloat elapsedTime) override;
+    DOGvoid Update(DOGfloat deltTime) override;
     DOGvoid Render() override;
 
 private:

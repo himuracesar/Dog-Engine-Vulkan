@@ -1,6 +1,6 @@
 #include <Core/DogEnginePCH.h>
 
-#include "Common/Logger.h"
+#include "Common/DogLogger.h"
 
 #include <chrono>
 #include <cstring>
@@ -42,7 +42,13 @@ static const DOGchar* FileName(const DOGchar* path) {
 static std::string Format(const LogRecord& r) {
     using namespace std::chrono;
     auto ms = duration_cast<milliseconds>(steady_clock::now().time_since_epoch()).count() % 1000000;
-    return std::format("[Dog Engine {:>7}ms] [{}] [{}] {} ({}:{})", ms, ToString(r.level), r.category, r.message, FileName(r.where.file_name()), r.where.line());
+
+    time_t t = time(0);   // get time now
+    struct tm* now = localtime(&t);
+
+    return std::format("[Dog Engine {:>7}ms -> {:02d}/{:02d}/{:04d} {:02d}:{:02d}:{:02d}] [{}] [{}] {} ({}:{})", ms, 
+        now->tm_mday, now->tm_mon + 1, now->tm_year + 1900, now->tm_hour, now->tm_min, now->tm_sec,
+        ToString(r.level), r.category, r.message, FileName(r.where.file_name()), r.where.line());
 }
 
 // ---- Sinks ----
@@ -93,7 +99,7 @@ DOGvoid RingBufferSink::Write(const LogRecord& rec) {
     lines_.push_back(Format(rec));
 }
 
-// ---- Logger ----
+// ---- DogLogger ----
 
 /**
  * @brief Determines whether a message with a specific level and category should be logged according to the active filters.
@@ -102,7 +108,7 @@ DOGvoid RingBufferSink::Write(const LogRecord& rec) {
  * @param category Message category.
  * @return true if the level meets or exceeds the configured minimum threshold; false otherwise.
  */
-DOGbool Logger::Enabled(LogLevel level, std::string_view category) const {
+DOGbool DogLogger::Enabled(LogLevel level, std::string_view category) const {
     auto it = categoryLevels_.find(category);
     LogLevel min = (it != categoryLevels_.end()) ? it->second : minLevel_;
     return level >= min;
@@ -116,7 +122,7 @@ DOGbool Logger::Enabled(LogLevel level, std::string_view category) const {
  * @param message Message to log.
  * @param where Location of the call site.
  */
-DOGvoid Logger::Write(LogLevel level, std::string_view category, std::string_view message,
+DOGvoid DogLogger::Write(LogLevel level, std::string_view category, std::string_view message,
                    std::source_location where) {
     LogRecord rec{level, category, message, where};
     for (auto& s : sinks_) s->Write(rec);
@@ -126,31 +132,31 @@ DOGvoid Logger::Write(LogLevel level, std::string_view category, std::string_vie
 /**
  * @brief Requests each registered sink to flush its internal buffers to its respective destination.
  */
-DOGvoid Logger::Flush() {
+DOGvoid DogLogger::Flush() {
     for (auto& s : sinks_) s->Flush();
 }
 
 // ---- Global ----
 namespace {
-    Logger* g_logger = nullptr;
+    DogLogger* g_logger = nullptr;
 }
 
 namespace Log {
     /**
- * @brief Sets the global Logger instance (Service Locator).
+ * @brief Sets the global DogLogger instance (Service Locator).
  * @param logger Pointer to the active logger instance, or nullptr when shutting down the engine.
      */
-    DOGvoid SetGlobal(Logger* logger) { g_logger = logger; }
+    DOGvoid SetGlobal(DogLogger* logger) { g_logger = logger; }
 
     /**
- * @brief Provides access to the global Logger instance.
+ * @brief Provides access to the global DogLogger instance.
  *        If no instance has been configured (or after shutdown), it returns a static "null"
  *        instance configured at the Fatal level with no sinks, aDOGvoiding exceptions from dereferencing a null pointer.
- * @return Reference to the global Logger instance.
+ * @return Reference to the global DogLogger instance.
      */
-    Logger& Get() {
+    DogLogger& Get() {
         if (g_logger) return *g_logger;
-        static Logger* null = new Logger(LogLevel::Fatal);   // no sinks; intentionally leaked
+        static DogLogger* null = new DogLogger(LogLevel::Fatal);   // no sinks; intentionally leaked
         return *null;
     }
 }
