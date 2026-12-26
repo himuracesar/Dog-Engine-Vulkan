@@ -56,6 +56,12 @@ public:
 	DOGvoid ToogleFullScreen();
 
 	/**
+	 * @brief Returns the underlying SDL window instance.
+	 * @return Pointer to the SDL window, or nullptr if it is not initialized.
+	 */
+	SDL_Window* GetHWND() const { return window; }
+
+	/**
 	 * @brief Checks whether the window is still running and polls pending input and window events.
 	 * @return True if the window is initialized and still active; false if closed or uninitialized.
 	 */
@@ -83,7 +89,7 @@ private:
     DOGbool sdlInitialized = false;
 	DOGbool running = false;
 
-	unique_ptr<DogInput> input = nullptr;
+	std::unique_ptr<DogInput> input = nullptr;
 };
 
 #endif

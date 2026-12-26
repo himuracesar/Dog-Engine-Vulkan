@@ -31,10 +31,15 @@
     <ClInclude Include="..\include\Common\DogFrameTimer.h" />
     <ClInclude Include="..\include\Common\DogLogger.h" />
     <ClInclude Include="..\include\Core\DogApp.h" />
+    <ClInclude Include="..\include\Core\DogContext.h" />
     <ClInclude Include="..\include\Core\DogEngine.h" />
     <ClInclude Include="..\include\Core\DogEnginePCH.h" />
     <ClInclude Include="..\include\Core\DogWindow.h" />
     <ClInclude Include="..\include\Descriptor\EngineDescriptor.h" />
+    <ClInclude Include="..\include\Graphics\DogRenderer.h" />
+    <ClInclude Include="..\include\Graphics\Vulkan\DogVulkanContext.h" />
+    <ClInclude Include="..\include\Graphics\Vulkan\VkBootstrap.h" />
+    <ClInclude Include="..\include\Graphics\Vulkan\VkBootstrapDispatch.h" />
     <ClInclude Include="..\include\Input\DogInput.h" />
     <ClInclude Include="..\include\Input\DogSDL3InputBackend.h" />
     <ClInclude Include="..\include\Input\DogInputTypes.h" />
@@ -43,8 +48,12 @@
   <ItemGroup>
     <ClCompile Include="..\src\Common\DogFrameTimer.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\src\Common\DogLogger.cpp" />
+    <ClCompile Include="..\src\Common\DogLogger.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="..\src\Core\DogApp.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
@@ -62,6 +71,18 @@
       <PrecompiledHeaderFile Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Core/DogEnginePCH.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile Condition="'$(Configuration)|$(Platform)'=='Development|x64'">$(SolutionDir)../DogEngine/vs_2022/$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
     </ClCompile>
+    <ClCompile Include="..\src\Graphics\DogRenderer.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\Graphics\Vulkan\DogVulkanContext.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\src\Graphics\Vulkan\VkBootstrap.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Development|x64'">Use</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="..\src\Input\DogInput.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Use</PrecompiledHeader>
     </ClCompile>
@@ -71,6 +92,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\AGENTS.md" />
+    <None Include="..\include\Graphics\Vulkan\VkBootstrapFeatureChain.inl" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>16.0</VCProjectVersion>
@@ -224,7 +246,7 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;DOG_ENGINE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>../include;../../Externals;</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../include;../../Externals;$(VULKAN_SDK)\Include</AdditionalIncludeDirectories>
       <PrecompiledHeader>Create</PrecompiledHeader>
       <PrecompiledHeaderFile>Core/DogEnginePCH.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(SolutionDir)../DogEngine/vs_2022/$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
@@ -235,7 +257,7 @@
       <OutputFile>$(OutDir)$(TargetName)$(TargetExt)</OutputFile>
       <ImportLibrary>$(OutDir)$(TargetName).lib</ImportLibrary>
       <ProgramDatabaseFile>$(OutDir)$(TargetName).pdb</ProgramDatabaseFile>
-      <AdditionalLibraryDirectories>../../Externals/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(VULKAN_SDK)\Lib;../../Externals/lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
       <Command>python "$(ProjectDir)..\..\Tools\copy_engine_binaries.py" --root "$(ProjectDir)..\.." --config "$(Configuration)"</Command>
@@ -253,7 +275,7 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;DOG_ENGINE_EXPORTS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>../include;../../Externals;</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../include;../../Externals;$(VULKAN_SDK)\Include</AdditionalIncludeDirectories>
       <PrecompiledHeaderFile>Core/DogEnginePCH.h</PrecompiledHeaderFile>
       <PrecompiledHeaderOutputFile>$(SolutionDir)../DogEngine/vs_2022/$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
       <PrecompiledHeader>Create</PrecompiledHeader>
@@ -263,7 +285,7 @@
       <EnableCOMDATFolding>true</EnableCOMDATFolding>
       <OptimizeReferences>true</OptimizeReferences>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>../../Externals/lib;</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>$(VULKAN_SDK)\Lib;../../Externals/lib</AdditionalLibraryDirectories>
     </Link>
     <PostBuildEvent>
       <Command>python "$(ProjectDir)..\..\Tools\copy_engine_binaries.py" --root "$(ProjectDir)..\.." --config "$(Configuration)"</Command>

@@ -34,6 +34,18 @@
     <Filter Include="Header Files\Descriptor">
       <UniqueIdentifier>{81ad0b9e-7214-49d3-82a2-738fb0bf450c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header Files\Graphics">
+      <UniqueIdentifier>{54665d73-0933-4e56-a302-bb445f7de902}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Header Files\Graphics\Vulkan">
+      <UniqueIdentifier>{cd215e6e-d8da-4cc2-a870-7ab3faf17aa7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Graphics">
+      <UniqueIdentifier>{f56be78b-7ec5-458b-a289-879b729bfab8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files\Graphics\Vulkan">
+      <UniqueIdentifier>{29a5e57b-bdba-4a18-82d8-c5c02d6ae0fa}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\include\Core\DogEnginePCH.h">
@@ -72,6 +84,21 @@
     <ClInclude Include="..\include\Common\DogFrameTimer.h">
       <Filter>Header Files\Common</Filter>
     </ClInclude>
+    <ClInclude Include="..\include\Graphics\Vulkan\DogVulkanContext.h">
+      <Filter>Header Files\Graphics\Vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Graphics\Vulkan\VkBootstrap.h">
+      <Filter>Header Files\Graphics\Vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Graphics\Vulkan\VkBootstrapDispatch.h">
+      <Filter>Header Files\Graphics\Vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Graphics\DogRenderer.h">
+      <Filter>Header Files\Graphics\Vulkan</Filter>
+    </ClInclude>
+    <ClInclude Include="..\include\Core\DogContext.h">
+      <Filter>Header Files\Core</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="..\src\Core\DogEnginePCH.cpp">
@@ -98,10 +125,22 @@
     <ClCompile Include="..\src\Common\DogFrameTimer.cpp">
       <Filter>Source Files\Common</Filter>
     </ClCompile>
+    <ClCompile Include="..\src\Graphics\Vulkan\DogVulkanContext.cpp">
+      <Filter>Source Files\Graphics\Vulkan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Graphics\Vulkan\VkBootstrap.cpp">
+      <Filter>Source Files\Graphics\Vulkan</Filter>
+    </ClCompile>
+    <ClCompile Include="..\src\Graphics\DogRenderer.cpp">
+      <Filter>Source Files\Graphics</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\AGENTS.md">
       <Filter>Header Files</Filter>
+    </None>
+    <None Include="..\include\Graphics\Vulkan\VkBootstrapFeatureChain.inl">
+      <Filter>Header Files\Graphics\Vulkan</Filter>
     </None>
   </ItemGroup>
 </Project>

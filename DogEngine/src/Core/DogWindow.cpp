@@ -63,7 +63,7 @@ DOGvoid DogWindow::Init(const Dog::Descriptor::Window& descriptor) {
 
 	running = true;
 
-	unique_ptr<DogSDL3InputBackend> backend = make_unique<DogSDL3InputBackend>(window);
+	std::unique_ptr<DogSDL3InputBackend> backend = std::make_unique<DogSDL3InputBackend>(window);
 	backend->SetEventPassthrough([&](const SDL_Event& event) {
 		if (event.type == SDL_EVENT_QUIT || event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED) {
 			running = false;
@@ -80,7 +80,7 @@ DOGvoid DogWindow::Init(const Dog::Descriptor::Window& descriptor) {
 		}
 	});
 
-	input = make_unique<DogInput>(move(backend));
+	input = std::make_unique<DogInput>(std::move(backend));
 	input->LoadGamepadMappings("gamecontrollerdb.txt");
 }
 
@@ -166,11 +166,11 @@ DOGvoid DogWindow::ToogleFullScreen() {
  * @return True if the window is initialized and still active; false if closed or uninitialized.
  */
 DOGbool DogWindow::IsRunning() {
-   if (!running || window == nullptr) {
+	if (!running || window == nullptr) {
 		return false;
-   }
+	}
 
-   input->Poll();
+	input->Poll();
 
 	return true;
 }

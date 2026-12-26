@@ -3,6 +3,8 @@
 #define DGG_APP_H
 
 #include <Core/DogEnginePCH.h>
+
+#include "Core/DogContext.h"
 #include "Input/DogInput.h"
 
 /**
@@ -50,14 +52,24 @@ public:
 	 */
 	DOGvoid SetInput(DogInput* input) { this->input = input; }
 
+	/**
+	* @brief Set context of the engine.
+	* @param context Pointer to the context. It is the gathered information by the engine frame-to-frame.
+	*/
+	DOGvoid SetContext(DogContext* context) { this->context = context; }
+
 protected:
 	DogInput* input = nullptr;
+
+	DogContext* context = nullptr;
 
 	/**
 	 * @brief Returns a reference to the assigned input manager.
 	 * @return Reference to the active DogInput instance.
 	 */
 	DogInput& Input();
+
+	DogContext& Context();
 };
 
 #endif;

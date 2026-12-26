@@ -22,10 +22,20 @@ DOGvoid HelloTriangleApp::Init() {
 
 DOGvoid HelloTriangleApp::Update(DOGfloat deltaTime) {
 	InputManager();
+	
+	//LOG_INFO("Hello Triangle", "avgMs:: {}", Context().frameStep.avgMs);
 }
 
 DOGvoid HelloTriangleApp::Render() {
-
+	Dog::FrameContext frame;
+	if (Context().renderer.BeginFrame(frame))
+	{
+		Context().renderer.BeginRendering(frame);
+		// vkCmdBindPipeline(...); 
+			vkCmdDraw(frame.cmd, 3, 1, 0, 0);
+		Context().renderer.EndRendering(frame);
+		Context().renderer.EndFrame(frame);
+	}
 }
 
 DOGvoid HelloTriangleApp::InputManager() {

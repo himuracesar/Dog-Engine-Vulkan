@@ -17,7 +17,7 @@ namespace Dog {
 			DOGint height = 720;
 			DOGbool isFullscreen = false;
 			WindowType windowType = WindowType::SDL3;
-			string icon = "Dog.png";
+			std::string icon = "Dog.png";
 			DOGbool vSync = true;
 		};
 

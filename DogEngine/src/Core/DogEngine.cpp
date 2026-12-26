@@ -27,11 +27,18 @@ DOGvoid DogEngine::Init(Dog::Descriptor::Engine& engineDescriptor) {
 
 	Log::SetGlobal(&logger);
 
-	window = make_unique<DogWindow>();
+	window = std::make_unique<DogWindow>();
 	window->Init(engineDescriptor.window);
 
-	timer = make_unique<DogFrameTimer>();
+   renderer = std::make_unique<DogRenderer>();
+	if (!renderer->Init(window->GetHWND(), true)) {
+		LOG_FATAL("Vulkan", "It was not possible to initialize DogRenderer: {}", renderer->LastError());
+	}
+
+	timer = std::make_unique<DogFrameTimer>();
 	timer->Init();
+
+	context = std::make_unique<DogContext>(DogContext{ frameStep, *renderer });
 }
 
 /**
@@ -41,12 +48,13 @@ DOGvoid DogEngine::Run(DogApp& app) {
 	pApp = &app;
 
 	pApp->SetInput(&window->GetInput());
+	pApp->SetContext(context.get());
 	pApp->Init();
 
 	while (window->IsRunning()) {
-		Dog::FrameStep step = timer->Tick();
+		frameStep = timer->Tick();
 
-		Update(step.rawDt);
+		Update(frameStep.rawDt);
 		Render();
 	}
 

@@ -9,9 +9,12 @@
 #endif
 
 //#pragma comment(lib, "glfw3.lib")
+
+//---------------------- SDL3 ----------------------
 #pragma comment(lib, "SDL3.lib")
 
-using namespace std;
+//---------------------- Vulkan ----------------------
+#pragma comment(lib, "vulkan-1.lib")
 
 //--------------- DOG types ----------------------
 typedef void DOGvoid;

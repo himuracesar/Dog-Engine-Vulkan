@@ -5,8 +5,10 @@
 #include "Common/DogFrameTimer.h"
 #include "Common/DogLogger.h"
 #include "Core/DogApp.h"
+#include "Core/DogContext.h"
 #include "Core/DogWindow.h"
 #include "Descriptor/EngineDescriptor.h"
+#include "Graphics/DogRenderer.h"
 
 class DOG_API DogEngine {
 public:
@@ -48,9 +50,14 @@ public:
 private:
 	static DogLogger logger;
 
-	unique_ptr<DogWindow> window = nullptr;
-	unique_ptr<DogFrameTimer> timer = nullptr;
+	std::unique_ptr<DogWindow> window = nullptr;
+	std::unique_ptr<DogFrameTimer> timer = nullptr;
+	std::unique_ptr<DogRenderer> renderer = nullptr;
+	std::unique_ptr<DogContext> context = nullptr;
+
 	DogApp* pApp = nullptr;
+
+	Dog::FrameStep frameStep;
 };
 
 #endif

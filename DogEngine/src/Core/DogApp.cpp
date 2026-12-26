@@ -27,6 +27,16 @@ DogInput& DogApp::Input() {
 }
 
 /**
+* @brief Returns a reference to the assigned context.
+* @return Reference to the context of the engine.
+*/
+DogContext& DogApp::Context() {
+	assert(context != nullptr);
+
+	return *context;
+}
+
+/**
  * @brief Clears the non-owning input manager pointer held by the application.
  */
 DOGvoid DogApp::Release() {
